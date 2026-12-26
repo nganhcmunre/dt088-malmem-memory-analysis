@@ -166,7 +166,7 @@ class Report:
                                    ("table of figures", 0, False)]:
             st = S.add_style(name, 1, builtin=True)
             st.base_style = S["Normal"]
-            font(st, 11, bold)
+            font(st, 10.5, bold)
             par(st, LEFT, 2 if name == "toc 1" else 0, 0, 1.0, 0)
             st.paragraph_format.left_indent = Cm(indent)
             st.paragraph_format.right_indent = Cm(0.8)

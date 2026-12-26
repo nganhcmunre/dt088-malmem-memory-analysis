@@ -188,7 +188,8 @@ def build():
     P("Sinh viên thực hiện", RIGHT, after=60, indent=0, bold=True)
     P("Đinh Ngọc Kim Ngân", RIGHT, indent=0, bold=True)
 
-    R.H1("LỜI MỞ ĐẦU", toc=False)
+    R.new_section("main")  # page 1 = Lời mở đầu, numbered continuously to the end
+    R.H1("LỜI MỞ ĐẦU", page_break=False)
     body("Phần mềm diệt virus dựa trên chữ ký dễ bỏ sót malware mới hoặc đã bị làm rối mã, còn sandbox có thể bị đánh lừa "
          "khi malware nhận ra nó đang chạy trong máy ảo. Phân tích bộ nhớ là một hướng bổ sung: dù giấu mình trên đĩa thế nào, "
          "khi đang chạy malware vẫn để lại dấu vết trong RAM. Từ hướng tiếp cận này, em thực hiện đề tài “Phân tích bộ nhớ "
@@ -210,11 +211,11 @@ def build():
 
     R.H1("MỤC LỤC", toc=False)
     R.slot("toc")
-    R.H1("DANH MỤC SƠ ĐỒ, HÌNH", toc=False)
+    R.H1("DANH MỤC SƠ ĐỒ, HÌNH")
     R.slot("Hinh")
-    R.H1("DANH MỤC BẢNG", toc=False)
+    R.H1("DANH MỤC BẢNG")
     R.slot("Bang")
-    R.H1("DANH MỤC TỪ VIẾT TẮT", toc=False, page_break=False).paragraph_format.space_before = Pt(24)
+    R.H1("DANH MỤC TỪ VIẾT TẮT", page_break=False).paragraph_format.space_before = Pt(24)
     R.table(None, None, ["Từ viết tắt", "Tiếng Anh", "Ý nghĩa"], [
         ["API", "Application Programming Interface", "Giao diện lập trình ứng dụng"],
         ["AUROC", "Area Under the ROC Curve", "Diện tích dưới đường cong ROC"],
@@ -234,8 +235,7 @@ def build():
     ], [2.6, 6.4, 7.0], left_cols=(0, 1, 2), size=10)
 
     # ================================================================== CHƯƠNG 1
-    R.new_section("main")
-    R.H1("CHƯƠNG 1: TỔNG QUAN VÀ PHÂN TÍCH BÀI TOÁN", "1", page_break=False)
+    R.H1("CHƯƠNG 1: TỔNG QUAN VÀ PHÂN TÍCH BÀI TOÁN", "1")
     R.H2("1.1. Tổng quan về malware")
     R.H3("1.1.1. Khái niệm malware")
     body("Malware (malicious software, phần mềm độc hại) là chương trình được chèn vào hệ thống, thường một cách lén lút, "
@@ -469,7 +469,8 @@ def chapter2(R):
          "Chudasama và cộng sự ghi nhận {C:chudasama}; mục 4.9 chạy lại với nhóm chỉ theo hash để đo ảnh hưởng.")
     R.H3("2.4.5. Phân tích mất cân bằng dữ liệu")
     body(f"Sau làm sạch còn {num(bf['Benign'])} dòng benign và {num(bf['Malware'])} dòng malware, tỉ lệ "
-         f"{vn(bf['Benign'] / DATA['n_rows_final'] * 100, 1)}% và {vn(bf['Malware'] / DATA['n_rows_final'] * 100, 1)}%, nên đề tài không dùng trọng số lớp hay tăng mẫu thêm. Mất cân bằng chỉ đáng kể ở mức họ: "
+         f"{vn(bf['Benign'] / DATA['n_rows_final'] * 100, 1)}% và {vn(bf['Malware'] / DATA['n_rows_final'] * 100, 1)}% (Hình "
+         "{F:balance}), nên đề tài không dùng trọng số lớp hay tăng mẫu thêm. Mất cân bằng chỉ đáng kể ở mức họ: "
          f"Spyware-Transponder có {num(FAMILIES['Spyware-Transponder'])} dòng, Spyware-TIBS có {num(FAMILIES['Spyware-TIBS'])} dòng.")
     R.table("clean", "Thống kê dữ liệu trước và sau làm sạch", ["Nội dung", "Trước", "Sau"], [
         ["Số dòng", num(DATA["n_raw_rows"]), num(DATA["n_rows_final"])],
@@ -481,6 +482,8 @@ def chapter2(R):
         ["Số mẫu malware (hash)", "", num(SB["n_unique_hashes"])],
         ["Số nhóm dùng khi chia dữ liệu", "", num(DATA["n_groups_final"])],
     ], [8.0, 4.0, 4.0], size=11, source="results/data_report.json, results/sensitivity_checks.json.")
+
+    fig("balance", "class_balance", "Số dòng của hai lớp trước và sau làm sạch", 7.5)
 
     R.H2("2.5. Phân tích khám phá dữ liệu")
     R.H3("2.5.1. Phân bố hai lớp và 15 họ malware")
@@ -561,7 +564,7 @@ def chapter3(R):
     R.H2("3.1. Kiến trúc tổng thể")
     body("Hệ thống gồm các script Python độc lập; mỗi script đọc dữ liệu hoặc kết quả của bước trước và ghi kết quả vào thư mục "
          "results (Hình {F:arch}): tiền xử lý, ba mô hình với seed 42, kiểm định chéo 10 fold, các script kiểm tra độ tin cậy, demo, "
-         "và cuối cùng là vẽ hình, dựng báo cáo thẳng từ tệp kết quả; chạy lại từ đầu cho cùng kết quả (Phụ lục B).")
+         "và cuối cùng là vẽ hình, dựng báo cáo thẳng từ tệp kết quả; chạy lại từ đầu cho cùng kết quả (Phụ lục C).")
     fig("arch", "architecture", "Kiến trúc tổng thể của hệ thống thực nghiệm", 11.0)
 
     R.H2("3.2. Các đặc trưng đầu vào")
@@ -731,8 +734,15 @@ def chapter3(R):
          "dữ liệu huấn luyện, khoảng này chỉ là ước lượng gần đúng.")
 
     R.H2("3.10. Quy trình huấn luyện và kiểm thử")
-    body("Ba mô hình dùng chung giao thức: StratifiedGroupKFold 10 fold (seed 42); mỗi lượt huấn luyện lại trên 9 fold, kể cả "
-         "StandardScaler, rồi dự đoán fold còn lại; kết quả là trung bình ± độ lệch chuẩn trên 10 fold, không chọn fold tốt nhất.")
+    body("Hình {F:protocol} tóm tắt giao thức chung cho ba mô hình.")
+    fig("protocol", "protocol", "Giao thức huấn luyện và kiểm thử với kiểm định chéo 10 fold theo nhóm", 14.0)
+    bullets("**Tiền xử lý và chia dữ liệu:** bỏ dòng trùng, cột hằng số, tạo mã nhóm; StratifiedGroupKFold 10 fold, seed 42, cùng "
+            "một cách chia cho cả ba mô hình.",
+            "**Huấn luyện:** mỗi lượt huấn luyện lại từ đầu trên 9 fold; StandardScaler nằm trong pipeline nên chỉ học từ 9 fold này.",
+            "**Dự đoán và đánh giá:** dự đoán fold còn lại, tính accuracy, macro-F1, F1, precision, recall theo lớp, FPR và thời gian.",
+            "**Tổng hợp và lưu kết quả:** báo cáo trung bình ± độ lệch chuẩn trên 10 fold, không chọn fold tốt nhất; ghi ra results "
+            "dưới dạng JSON và CSV.",
+            "**Giải thích và kiểm tra:** SHAP, ablation, LOFO, bootstrap và kiểm tra độ nhạy chạy bằng các script riêng.")
 
 
 # ====================================================================== CHƯƠNG 4
@@ -986,6 +996,7 @@ def chapter4(R):
     log = (RES / "demo_output.txt").read_text(encoding="utf-8").splitlines()
     start = next(i for i, l in enumerate(log) if l.startswith("5)"))
     R.code(["$ python src/demo.py", "..."] + [l.rstrip() for l in log[start:start + 9]], size=9)
+    fig("demo", "demo", "Năm đặc trưng có giá trị SHAP lớn nhất của mẫu Ransomware-Ako trong demo", 11.0)
     body("Mẫu Ransomware-Ako được dự đoán đúng là Malware, nhưng cả năm lý do đều là số đếm toàn máy: 389 dịch vụ, trung bình 208,5 "
          "handle mỗi tiến trình, 116 dịch vụ dùng chung tiến trình, 86 callback. Không lý do nào nói về việc mã hoá tệp, hành vi đặc "
          "trưng của ransomware. Mô hình đoán đúng, nhưng lý do là trạng thái của cái máy chứ không phải hành vi của mẫu.")
@@ -1053,7 +1064,15 @@ def chapter5(R):
          "biệt so với baseline có ý nghĩa thống kê nhưng nhỏ, giữa hai mô hình cây chưa thấy khác biệt.",
          "**Câu hỏi 3.** Đặc trưng quan trọng nhất là số dịch vụ hệ thống, phản ánh trạng thái chung của máy lúc chụp; chưa có bằng "
          "chứng nó gắn với hành vi malware, còn đặc trưng về tiêm mã và module ẩn thì ngược chiều. Đề tài nghiêng về khả năng đây là "
-         "dấu vết của cách tạo dữ liệu nhưng không khẳng định được nguyên nhân cụ thể.")
+         "dấu vết của cách tạo dữ liệu nhưng không khẳng định được nguyên nhân cụ thể. Bảng {T:answers} tóm tắt ba câu trả lời.")
+    R.table("answers", "Tóm tắt câu trả lời cho ba câu hỏi nghiên cứu", ["Câu hỏi", "Trả lời ngắn", "Bằng chứng chính"], [
+        ["1. Baseline đã đủ?", "Đủ trên bộ dữ liệu này", f"LogReg {vn(cvm('logreg', 'macro_f1'))}; một ngưỡng "
+                                                          f"{vn(C2['one_threshold']['macro_f1_mean'])}"],
+        ["2. Mô hình phức tạp hơn được bao nhiêu?", "Khoảng 0,001 macro-F1, có ý nghĩa nhưng nhỏ",
+         "KTC của Δ không chứa 0; RF và LightGBM tương đương"],
+        ["3. Đặc trưng số một đáng tin?", "Chưa: phản ánh trạng thái máy", "SHAP, ablation, LOFO, 69 dòng bỏ sót, chiều đặc trưng"],
+    ], [4.6, 5.0, 6.4], left_cols=(0, 1, 2), size=10.5)
+
     R.H2("5.3. Đóng góp của đề tài")
     body("Đề tài phát hiện và xử lý rò rỉ theo mẫu (khoảng 10 bản chụp mỗi mẫu) cùng lỗi 19 mẫu nằm ở hai họ; so sánh ba mô hình "
          "trên cùng cách chia theo nhóm, có khoảng tin cậy bootstrap theo cặp; dùng SHAP và ablation để xác định mô hình dựa vào đâu; "
@@ -1163,7 +1182,16 @@ def back_matter(R):
              [vn(float(ONE_ROWS[f]["family_recall"]))] for f in fams],
             [4.4, 1.9, 2.1, 2.9, 2.5, 2.2], size=10, source="results/lofo_per_family.csv, results/sensitivity_lofo.csv.")
 
-    R.H1("PHỤ LỤC B: MÃ NGUỒN VÀ HƯỚNG DẪN CHẠY LẠI", "B", page_break=False).paragraph_format.space_before = Pt(24)
+    R.H1("PHỤ LỤC B: KẾT QUẢ THỰC NGHIỆM BỔ SUNG", "B", page_break=False).paragraph_format.space_before = Pt(24)
+    body("Bảng {T:perfold} là kết quả của từng fold trong kiểm định chéo 10 fold, dùng để vẽ Hình {F:folds} và tính khoảng tin cậy "
+         "bootstrap.")
+    pf = {(r["model"], int(r["fold"])): r for r in PER_FOLD}
+    R.table("perfold", "Macro-F1 và FPR của từng fold", ["Fold", "Macro-F1 LogReg", "Macro-F1 RF", "Macro-F1 LightGBM",
+                                                        "FPR % LogReg", "FPR % RF", "FPR % LightGBM"],
+            [[str(k + 1)] + [vn(float(pf[m, k]["macro_f1"])) for m, _ in MODELS] +
+             [vn(float(pf[m, k]["fpr"]) * 100, 3) for m, _ in MODELS] for k in range(10)],
+            [1.3, 2.5, 2.3, 2.6, 2.4, 2.2, 2.7], size=10.5, source="results/cv_per_fold.csv.")
+    R.H1("PHỤ LỤC C: MÃ NGUỒN VÀ HƯỚNG DẪN CHẠY LẠI", "C", page_break=False).paragraph_format.space_before = Pt(24)
     body("Mã nguồn nằm trong thư mục src, dữ liệu gốc trong data, kết quả trong results. Cài thư viện bằng "
          "pip install -r requirements.txt rồi chạy lần lượt từ thư mục gốc của đồ án:")
     R.code([
