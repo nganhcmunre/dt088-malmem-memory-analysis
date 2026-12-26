@@ -1,0 +1,280 @@
+{
+  "raw_missing_values": 0,
+  "raw_infinite_values": 0,
+  "auroc_higher_means_malware": {
+    "pslist.nproc": 0.32317191741034923,
+    "pslist.nppid": 0.776013944070028,
+    "pslist.avg_threads": 0.038428898449375345,
+    "pslist.avg_handlers": 0.007837914110720398,
+    "dlllist.ndlls": 0.022509774194298452,
+    "dlllist.avg_dlls_per_proc": 0.002495302932769372,
+    "handles.nhandles": 0.017194384144320337,
+    "handles.avg_handles_per_proc": 0.007191626462170658,
+    "handles.nfile": 0.02657601408924621,
+    "handles.nevent": 0.010642891975296992,
+    "handles.ndesktop": 0.213646930263431,
+    "handles.nkey": 0.01814626230805921,
+    "handles.nthread": 0.010797370955826998,
+    "handles.ndirectory": 0.3143434289118978,
+    "handles.nsemaphore": 0.01755461175091936,
+    "handles.ntimer": 0.02137873115913143,
+    "handles.nsection": 0.010522498508783996,
+    "handles.nmutant": 0.011710238663986794,
+    "ldrmodules.not_in_load": 0.023930427078529316,
+    "ldrmodules.not_in_init": 0.039943710917698855,
+    "ldrmodules.not_in_mem": 0.023944556213735622,
+    "ldrmodules.not_in_load_avg": 0.07530847419885903,
+    "ldrmodules.not_in_init_avg": 0.39452375497893116,
+    "ldrmodules.not_in_mem_avg": 0.07536162091777113,
+    "malfind.ninjections": 0.28088919664866463,
+    "malfind.commitCharge": 0.19652029955772024,
+    "malfind.protection": 0.2720380074426102,
+    "malfind.uniqueInjections": 0.1532324588716948,
+    "psxview.not_in_pslist": 0.5935404468847898,
+    "psxview.not_in_eprocess_pool": 0.5015668513575392,
+    "psxview.not_in_ethread_pool": 0.6026905243848725,
+    "psxview.not_in_pspcid_list": 0.5937045339861455,
+    "psxview.not_in_csrss_handles": 0.6030541568600077,
+    "psxview.not_in_session": 0.5934282062132278,
+    "psxview.not_in_deskthrd": 0.605186832977522,
+    "psxview.not_in_pslist_false_avg": 0.5689217575894319,
+    "psxview.not_in_eprocess_pool_false_avg": 0.4986527228643395,
+    "psxview.not_in_ethread_pool_false_avg": 0.5831877890636563,
+    "psxview.not_in_pspcid_list_false_avg": 0.569103228409858,
+    "psxview.not_in_csrss_handles_false_avg": 0.6461748108975696,
+    "psxview.not_in_session_false_avg": 0.6217637633399388,
+    "psxview.not_in_deskthrd_false_avg": 0.6667444658138819,
+    "modules.nmodules": 0.4768625318757353,
+    "svcscan.nservices": 0.003497563290269,
+    "svcscan.kernel_drivers": 0.005728132942262754,
+    "svcscan.fs_drivers": 0.49894082511459925,
+    "svcscan.process_services": 0.11585961497024276,
+    "svcscan.shared_process_services": 0.005373710006866806,
+    "svcscan.nactive": 0.04328267814023887,
+    "callbacks.ncallbacks": 0.12572967603913798,
+    "callbacks.nanonymous": 0.5008681761355744,
+    "callbacks.ngeneric": 0.4998784553410196
+  },
+  "n_features_separation_ge_0.9": 23,
+  "n_features_separation_ge_0.99": 6,
+  "per_group": {
+    "callbacks": {
+      "n": 3,
+      "n_sep_0.9": 0,
+      "best": "callbacks.ncallbacks"
+    },
+    "dlllist": {
+      "n": 2,
+      "n_sep_0.9": 2,
+      "best": "dlllist.avg_dlls_per_proc"
+    },
+    "handles": {
+      "n": 12,
+      "n_sep_0.9": 10,
+      "best": "handles.avg_handles_per_proc"
+    },
+    "ldrmodules": {
+      "n": 6,
+      "n_sep_0.9": 5,
+      "best": "ldrmodules.not_in_load"
+    },
+    "malfind": {
+      "n": 4,
+      "n_sep_0.9": 0,
+      "best": "malfind.uniqueInjections"
+    },
+    "modules": {
+      "n": 1,
+      "n_sep_0.9": 0,
+      "best": "modules.nmodules"
+    },
+    "pslist": {
+      "n": 4,
+      "n_sep_0.9": 2,
+      "best": "pslist.avg_handlers"
+    },
+    "psxview": {
+      "n": 14,
+      "n_sep_0.9": 0,
+      "best": "psxview.not_in_deskthrd_false_avg"
+    },
+    "svcscan": {
+      "n": 6,
+      "n_sep_0.9": 4,
+      "best": "svcscan.nservices"
+    }
+  },
+  "quartiles_by_class": {
+    "svcscan.nservices": {
+      "Benign": [
+        392.0,
+        395.0,
+        395.0
+      ],
+      "Malware": [
+        389.0,
+        389.0,
+        389.0
+      ]
+    },
+    "svcscan.kernel_drivers": {
+      "Benign": [
+        222.0,
+        222.0,
+        222.0
+      ],
+      "Malware": [
+        221.0,
+        221.0,
+        221.0
+      ]
+    },
+    "svcscan.shared_process_services": {
+      "Benign": [
+        118.0,
+        118.0,
+        118.0
+      ],
+      "Malware": [
+        116.0,
+        116.0,
+        116.0
+      ]
+    },
+    "handles.avg_handles_per_proc": {
+      "Benign": [
+        275.5094609,
+        291.2579654,
+        301.0485071
+      ],
+      "Malware": [
+        203.1328947,
+        209.675,
+        215.0540541
+      ]
+    },
+    "dlllist.avg_dlls_per_proc": {
+      "Benign": [
+        47.309794575,
+        49.59725995,
+        50.72727273
+      ],
+      "Malware": [
+        37.86363636,
+        38.84090909,
+        39.18421053
+      ]
+    },
+    "pslist.avg_threads": {
+      "Benign": [
+        12.055414110000001,
+        12.83816998,
+        13.268203875
+      ],
+      "Malware": [
+        9.615384615,
+        9.973684211,
+        10.23809524
+      ]
+    },
+    "callbacks.ncallbacks": {
+      "Benign": [
+        87.0,
+        88.0,
+        88.0
+      ],
+      "Malware": [
+        86.0,
+        87.0,
+        87.0
+      ]
+    },
+    "malfind.ninjections": {
+      "Benign": [
+        4.0,
+        4.0,
+        5.0
+      ],
+      "Malware": [
+        3.0,
+        3.0,
+        4.0
+      ]
+    },
+    "ldrmodules.not_in_load": {
+      "Benign": [
+        65.0,
+        74.0,
+        83.0
+      ],
+      "Malware": [
+        44.0,
+        46.0,
+        48.0
+      ]
+    },
+    "psxview.not_in_pslist": {
+      "Benign": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "Malware": [
+        0.0,
+        1.0,
+        3.0
+      ]
+    }
+  },
+  "n_features_with_le_5_values": 4,
+  "fit_seconds_mean": {
+    "lightgbm": 2.4524244700000053,
+    "logreg": 0.3655141099998218,
+    "random_forest": 6.207708820000517
+  },
+  "predict_seconds_mean": {
+    "lightgbm": 0.07084798999985646,
+    "logreg": 0.012646670000321991,
+    "random_forest": 0.13989734999995557
+  },
+  "n_test_per_fold": [
+    5802,
+    5803
+  ],
+  "n_train_per_fold": [
+    52224,
+    52225
+  ],
+  "malware_rows_per_hash": {
+    "count": 2887.0,
+    "mean": 9.974367855905784,
+    "std": 1.9343077593133384,
+    "min": 1.0,
+    "25%": 10.0,
+    "50%": 10.0,
+    "75%": 10.0,
+    "max": 20.0
+  },
+  "confusion_split0": {
+    "logreg": [
+      [
+        5845,
+        2
+      ],
+      [
+        8,
+        5751
+      ]
+    ],
+    "lightgbm": [
+      [
+        5847,
+        0
+      ],
+      [
+        0,
+        5759
+      ]
+    ]
+  }
+}

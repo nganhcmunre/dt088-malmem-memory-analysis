@@ -1,0 +1,23 @@
+{
+  "n_raw_rows": 58596,
+  "n_raw_features": 55,
+  "class_balance_raw": {
+    "Benign": 29298,
+    "Malware": 29298
+  },
+  "n_duplicate_rows_all_cols": 534,
+  "n_duplicate_rows_feature_cols": 569,
+  "n_unique_malware_samples": 2906,
+  "n_rows_dropped_as_duplicate": 569,
+  "dropped_constant_columns": [
+    "pslist.nprocs64bit",
+    "handles.nport",
+    "svcscan.interactive_process_services"
+  ],
+  "n_rows_final": 58027,
+  "class_balance_final": {
+    "Benign": 29231,
+    "Malware": 28796
+  },
+  "n_groups_final": 32137
+}

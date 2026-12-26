@@ -1,0 +1,31 @@
+{
+  "full_features": {
+    "n_features": 52,
+    "macro_f1_mean": 0.9996380628110397,
+    "macro_f1_std": 0.0007168729659414432,
+    "fpr_mean": 0.00010263427984946972,
+    "fpr_std": 0.00015299815104343414
+  },
+  "top15_shap_features": {
+    "n_features": 15,
+    "macro_f1_mean": 0.9996380650816612,
+    "macro_f1_std": 0.0006686324374784559,
+    "fpr_mean": 0.00010263427984946972,
+    "fpr_std": 0.00015299815104343414
+  },
+  "without_svcscan_family": {
+    "n_features": 46,
+    "dropped_columns": [
+      "svcscan.nservices",
+      "svcscan.kernel_drivers",
+      "svcscan.fs_drivers",
+      "svcscan.process_services",
+      "svcscan.shared_process_services",
+      "svcscan.nactive"
+    ],
+    "macro_f1_mean": 0.9997414861090428,
+    "macro_f1_std": 0.0001612103023292824,
+    "fpr_mean": 0.00013683400425059568,
+    "fpr_std": 0.00018736767804651056
+  }
+}

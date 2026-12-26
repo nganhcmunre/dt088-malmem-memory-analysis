@@ -1,0 +1,23 @@
+# Dữ liệu gốc: tải lại theo README (không phát tán lại bộ dữ liệu CIC-MalMem-2022)
+data/*.csv
+results/clean_dataset.csv
+# Bài báo nền có bản quyền của nhà xuất bản
+paper/
+# Ghi chú nội bộ, bản cũ, bản demo không thuộc bài nộp
+HANDOFF.md
+BaoCao_CuoiKy_DT088_DinhNgocKimNgan.docx
+pptx-demo/
+# Sinh ra khi chạy, file tạm
+build/
+node_modules/
+__pycache__/
+*.pyc
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+# Bí mật (phòng xa)
+.env
+.env.*
+*.pem
+*.key

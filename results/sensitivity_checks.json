@@ -1,0 +1,201 @@
+{
+  "shared_binaries": {
+    "n_family_hash_groups": 2906,
+    "n_unique_hashes": 2887,
+    "n_hashes_in_two_families": 19,
+    "n_rows": 366
+  },
+  "cv_hash_groups": {
+    "lightgbm": {
+      "accuracy_mean": 0.9997759690321717,
+      "accuracy_std": 0.0005391567711837997,
+      "macro_f1_mean": 0.9997759507076257,
+      "macro_f1_std": 0.0005392049414410973,
+      "fpr_mean": 6.842285323297981e-05,
+      "fpr_std": 0.00021637206022363182,
+      "recall_malware_mean": 0.9996179228898923,
+      "recall_malware_std": 0.0010916614163550273
+    },
+    "logreg": {
+      "accuracy_mean": 0.9988281299424164,
+      "accuracy_std": 0.0008817245791322307,
+      "macro_f1_mean": 0.9988280504649456,
+      "macro_f1_std": 0.0008817996428145651,
+      "fpr_mean": 0.000889450291171533,
+      "fpr_std": 0.00040150754859253664,
+      "recall_malware_mean": 0.998541485758944,
+      "recall_malware_std": 0.0015853795034900318
+    },
+    "one_threshold": {
+      "accuracy_mean": 0.9963637714757603,
+      "accuracy_std": 0.0014677320109195743,
+      "macro_f1_mean": 0.9963635625265947,
+      "macro_f1_std": 0.0014678893041165317,
+      "fpr_mean": 0.004139442218023665,
+      "fpr_std": 0.0008899416998645308,
+      "recall_malware_mean": 0.9968743969742582,
+      "recall_malware_std": 0.002845087590030326
+    },
+    "random_forest": {
+      "accuracy_mean": 0.99982766940016,
+      "accuracy_std": 0.0002297711637440058,
+      "macro_f1_mean": 0.9998276588927218,
+      "macro_f1_std": 0.00022978653361623965,
+      "fpr_mean": 0.00013684570646595962,
+      "fpr_std": 0.00023920831295932296,
+      "recall_malware_mean": 0.9997916184246073,
+      "recall_malware_std": 0.00043934931296072945
+    }
+  },
+  "one_threshold_cuts": [
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 390.5
+    },
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 390.5
+    },
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 390.5
+    },
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 390.5
+    },
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 389.5
+    },
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 389.5
+    },
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 389.5
+    },
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 390.5
+    },
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 389.5
+    },
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 390.5
+    }
+  ],
+  "lofo_no_shared_binaries": {
+    "lightgbm": {
+      "macro_f1_mean": 0.9991794411223387,
+      "macro_f1_std": 0.0022834870672770184,
+      "family_recall_mean": 0.9979527610045267,
+      "family_recall_std": 0.0065110777549167755,
+      "fpr_mean": 0.00010263427984946972,
+      "worst_family": "Spyware-Transponder",
+      "worst_family_recall": 0.9750312109862672,
+      "n_families_recall_1": 13
+    },
+    "logreg": {
+      "macro_f1_mean": 0.9979575973980752,
+      "macro_f1_std": 0.0018754045985042214,
+      "family_recall_mean": 0.9975914843970162,
+      "family_recall_std": 0.0055326940583639485,
+      "fpr_mean": 0.0011859961227049835,
+      "worst_family": "Spyware-Transponder",
+      "worst_family_recall": 0.978776529338327,
+      "n_families_recall_1": 8
+    },
+    "one_threshold": {
+      "macro_f1_mean": 0.9955566295396794,
+      "macro_f1_std": 0.002192536057692628,
+      "family_recall_mean": 0.9977514524992424,
+      "family_recall_std": 0.006489906144857422,
+      "fpr_mean": 0.003592199794731439,
+      "worst_family": "Spyware-Transponder",
+      "worst_family_recall": 0.9750312109862672,
+      "n_families_recall_1": 12
+    },
+    "random_forest": {
+      "macro_f1_mean": 0.9993003651857509,
+      "macro_f1_std": 0.0022995301061194454,
+      "family_recall_mean": 0.9979952780113294,
+      "family_recall_std": 0.0064872820168491,
+      "fpr_mean": 0.0,
+      "worst_family": "Spyware-Transponder",
+      "worst_family_recall": 0.9750312109862672,
+      "n_families_recall_1": 13
+    }
+  },
+  "one_threshold_cuts_lofo": [
+    "svcscan.nservices <= 390.5"
+  ],
+  "lofo_missed_by_lightgbm": {
+    "n_rows": 69,
+    "by_family": {
+      "Spyware-Transponder": 60,
+      "Trojan-Reconyc": 9
+    },
+    "host_counts": [
+      {
+        "svcscan.nservices": 392,
+        "svcscan.kernel_drivers": 222,
+        "n_rows": 69
+      }
+    ],
+    "malware_rows_with_nservices_above_390.5": 75
+  },
+  "feature_direction": {
+    "svcscan.nservices": {
+      "median_benign": 395.0,
+      "median_malware": 389.0,
+      "auroc_higher_means_malware": 0.003497563290269
+    },
+    "svcscan.kernel_drivers": {
+      "median_benign": 222.0,
+      "median_malware": 221.0,
+      "auroc_higher_means_malware": 0.005728132942262754
+    },
+    "svcscan.shared_process_services": {
+      "median_benign": 118.0,
+      "median_malware": 116.0,
+      "auroc_higher_means_malware": 0.005373710006866806
+    },
+    "handles.avg_handles_per_proc": {
+      "median_benign": 291.2579654,
+      "median_malware": 209.675,
+      "auroc_higher_means_malware": 0.007191626462170658
+    },
+    "dlllist.avg_dlls_per_proc": {
+      "median_benign": 49.59725995,
+      "median_malware": 38.84090909,
+      "auroc_higher_means_malware": 0.002495302932769372
+    },
+    "malfind.ninjections": {
+      "median_benign": 4.0,
+      "median_malware": 3.0,
+      "auroc_higher_means_malware": 0.28088919664866463
+    },
+    "malfind.uniqueInjections": {
+      "median_benign": 1.333333333,
+      "median_malware": 1.0,
+      "auroc_higher_means_malware": 0.1532324588716948
+    },
+    "ldrmodules.not_in_load": {
+      "median_benign": 74.0,
+      "median_malware": 46.0,
+      "auroc_higher_means_malware": 0.023930427078529316
+    }
+  },
+  "kernel_drivers_222_rule": {
+    "benign_with_222": 29053,
+    "n_benign": 29231,
+    "malware_with_222": 70,
+    "n_malware": 28796,
+    "accuracy_if_222_means_benign": 0.9957261274923742
+  }
+}

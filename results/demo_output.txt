@@ -1,0 +1,26 @@
+1) Loading + cleaning CIC-MalMem-2022 ...
+   -> 58,027 rows, 52 features, 32,137 independent sample-groups
+
+2) Group-stratified split (one fold, same scheme as the full CV) ...
+   -> train=52,224 rows, test=5,803 rows (no sample's memory dumps appear in both)
+
+3) Training LightGBM (improved model) ...
+   -> fit in 1.16s
+
+4) Held-out evaluation on this fold:
+   accuracy   = 1.0000
+   macro-F1   = 1.0000
+   FPR        = 0.0000%
+   F1 benign  = 1.0000   F1 malware = 1.0000
+
+5) Local explanation (SHAP) for one sample from the test set:
+   Sample family (ground truth): Ransomware-Ako
+   Model prediction: Malware
+   Top-5 features pushing this decision:
+     svcscan.nservices                   shap=+7.915  -> Malware  (value=389)
+     handles.avg_handles_per_proc        shap=+3.726  -> Malware  (value=208.5)
+     svcscan.shared_process_services     shap=+1.131  -> Malware  (value=116)
+     callbacks.ncallbacks                shap=+1.064  -> Malware  (value=86)
+     svcscan.process_services            shap=+0.765  -> Malware  (value=24)
+
+Done. (Full 10-fold results for all 3 models: python src/run_experiment.py)

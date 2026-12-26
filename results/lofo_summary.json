@@ -1,0 +1,32 @@
+{
+  "lightgbm": {
+    "macro_f1_mean": 0.9991907633052853,
+    "macro_f1_std": 0.0022873617694915294,
+    "fpr_mean": 9.123047097730642e-05,
+    "fpr_std": 8.833352369044173e-05,
+    "family_recall_mean": 0.9979527610045267,
+    "family_recall_std": 0.0065110777549167755,
+    "worst_family": "Spyware-Transponder",
+    "worst_family_recall": 0.9750312109862672
+  },
+  "logreg": {
+    "macro_f1_mean": 0.9979607393156958,
+    "macro_f1_std": 0.001915320441911019,
+    "fpr_mean": 0.0011973999315771468,
+    "fpr_std": 0.0,
+    "family_recall_mean": 0.9976317177504661,
+    "family_recall_std": 0.005548928055679902,
+    "worst_family": "Spyware-Transponder",
+    "worst_family_recall": 0.978776529338327
+  },
+  "random_forest": {
+    "macro_f1_mean": 0.9993003651857509,
+    "macro_f1_std": 0.0022995301061194454,
+    "fpr_mean": 0.0,
+    "fpr_std": 0.0,
+    "family_recall_mean": 0.9979952780113294,
+    "family_recall_std": 0.0064872820168491,
+    "worst_family": "Spyware-Transponder",
+    "worst_family_recall": 0.9750312109862672
+  }
+}

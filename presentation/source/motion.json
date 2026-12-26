@@ -1,0 +1,31 @@
+{
+  "default": { "transition": "fade", "seconds": 0.5 },
+  "slides": {
+    "4": { "build": [
+      { "shape": "question 2", "effect": "entrance_fade", "start": "on-click", "seconds": 0.4 },
+      { "shape": "question 3", "effect": "entrance_wipe", "options": { "direction": "right" }, "start": "on-click", "seconds": 0.7 } ] },
+    "6": { "build": [
+      { "shape": "grouped head", "effect": "entrance_fade", "start": "on-click", "seconds": 0.3 },
+      { "shape": "grouped dump 1", "effect": "entrance_fade", "start": "with-previous", "delay": 0.1, "seconds": 0.2 },
+      { "shape": "grouped dump 2", "effect": "entrance_fade", "start": "with-previous", "delay": 0.18, "seconds": 0.2 },
+      { "shape": "grouped dump 3", "effect": "entrance_fade", "start": "with-previous", "delay": 0.26, "seconds": 0.2 },
+      { "shape": "grouped dump 4", "effect": "entrance_fade", "start": "with-previous", "delay": 0.34, "seconds": 0.2 },
+      { "shape": "grouped dump 5", "effect": "entrance_fade", "start": "with-previous", "delay": 0.42, "seconds": 0.2 },
+      { "shape": "grouped dump 6", "effect": "entrance_fade", "start": "with-previous", "delay": 0.5, "seconds": 0.2 },
+      { "shape": "grouped dump 7", "effect": "entrance_fade", "start": "with-previous", "delay": 0.58, "seconds": 0.2 },
+      { "shape": "grouped dump 8", "effect": "entrance_fade", "start": "with-previous", "delay": 0.66, "seconds": 0.2 },
+      { "shape": "grouped dump 9", "effect": "entrance_fade", "start": "with-previous", "delay": 0.74, "seconds": 0.2 },
+      { "shape": "grouped dump 10", "effect": "entrance_fade", "start": "with-previous", "delay": 0.82, "seconds": 0.2 },
+      { "shape": "grouped verdict", "effect": "entrance_fade", "start": "after-previous", "seconds": 0.3 } ] },
+    "10": { "build": [
+      { "shape": "threshold", "effect": "entrance_wipe", "options": { "direction": "down" }, "start": "on-click", "seconds": 0.7 },
+      { "shape": "overlay threshold tag", "effect": "entrance_fade", "start": "with-previous", "seconds": 0.3 },
+      { "shape": "overlay side malware", "effect": "entrance_fade", "start": "after-previous", "seconds": 0.3 },
+      { "shape": "overlay side benign", "effect": "entrance_fade", "start": "with-previous", "seconds": 0.3 },
+      { "shape": "score", "effect": "entrance_fade", "start": "on-click", "seconds": 0.4 },
+      { "shape": "score note", "effect": "entrance_fade", "start": "with-previous", "seconds": 0.4 } ] },
+    "12": { "build": [
+      { "shape": "tag evidence", "effect": "entrance_wipe", "options": { "direction": "right" }, "start": "on-click", "seconds": 0.6 },
+      { "shape": "evidence", "effect": "entrance_fade", "start": "after-previous", "seconds": 0.3 } ] }
+  }
+}

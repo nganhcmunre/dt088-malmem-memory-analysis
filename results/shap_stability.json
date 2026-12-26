@@ -1,0 +1,23 @@
+{
+  "n_splits": 5,
+  "pairwise_spearman_mean": 0.8881050699503721,
+  "pairwise_spearman_std": 0.054220586411254316,
+  "pairwise_spearman_min": 0.7850610591477567,
+  "top15_features_overall": [
+    "svcscan.nservices",
+    "svcscan.process_services",
+    "handles.avg_handles_per_proc",
+    "svcscan.shared_process_services",
+    "handles.nevent",
+    "pslist.avg_threads",
+    "handles.nthread",
+    "callbacks.ncallbacks",
+    "pslist.avg_handlers",
+    "svcscan.kernel_drivers",
+    "ldrmodules.not_in_load",
+    "dlllist.avg_dlls_per_proc",
+    "malfind.commitCharge",
+    "handles.nsemaphore",
+    "malfind.uniqueInjections"
+  ]
+}

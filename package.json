@@ -1,0 +1,16 @@
+{
+  "name": "gk",
+  "version": "1.0.0",
+  "description": "Đồ án giữa kỳ/cuối kỳ: xây dựng và đánh giá classifier nhị phân (Benign/Malware) trên **CIC-MalMem-2022**, giải thích feature importance bằng SHAP, lấy cảm hứng phương pháp luận từ bài báo nền \"*Beyond the sandbox: Leveraging symbolic execution for evasive malware classification*\" (Vouvoutsis, Casino, Patsakis — Computers & Security 149, 2025, DOI 10.1016/j.cose.2024.104193).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}

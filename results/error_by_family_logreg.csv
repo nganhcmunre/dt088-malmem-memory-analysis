@@ -1,0 +1,17 @@
+category,n,acc,errors
+Trojan-Reconyc,289,0.9896193771626297,3
+Ransomware-Shade,358,0.994413407821229,2
+Spyware-180solutions,480,0.9958333333333333,2
+Ransomware-Maze,410,0.9975609756097561,1
+Benign,5847,0.999657944244912,2
+Ransomware-Conti,396,1.0,0
+Ransomware-Pysa,298,1.0,0
+Ransomware-Ako,410,1.0,0
+Spyware-CWS,530,1.0,0
+Spyware-Gator,399,1.0,0
+Spyware-Transponder,409,1.0,0
+Spyware-TIBS,290,1.0,0
+Trojan-Emotet,425,1.0,0
+Trojan-Refroso,359,1.0,0
+Trojan-Scar,370,1.0,0
+Trojan-Zeus,336,1.0,0

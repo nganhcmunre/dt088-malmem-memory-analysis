@@ -1,0 +1,183 @@
+{
+ "source": "results/clean_dataset.csv",
+ "values": [
+  385,
+  386,
+  387,
+  388,
+  389,
+  390,
+  391,
+  392,
+  393,
+  394,
+  395
+ ],
+ "Benign": [
+  0.0,
+  0.0,
+  0.0,
+  0.29,
+  0.09,
+  0.04,
+  0.07,
+  24.76,
+  0.77,
+  0.58,
+  73.4
+ ],
+ "Benign_outside": 0.0,
+ "Malware": [
+  4.87,
+  0.07,
+  0.22,
+  0.01,
+  93.02,
+  0.05,
+  0.0,
+  0.25,
+  0.0,
+  0.0,
+  0.01
+ ],
+ "Malware_outside": 1.49,
+ "lofo_lightgbm": [
+  {
+   "family": "Ransomware-Ako",
+   "n": 2000,
+   "missed": 0
+  },
+  {
+   "family": "Ransomware-Conti",
+   "n": 1987,
+   "missed": 0
+  },
+  {
+   "family": "Ransomware-Maze",
+   "n": 1754,
+   "missed": 0
+  },
+  {
+   "family": "Ransomware-Pysa",
+   "n": 1657,
+   "missed": 0
+  },
+  {
+   "family": "Ransomware-Shade",
+   "n": 2125,
+   "missed": 0
+  },
+  {
+   "family": "Spyware-180solutions",
+   "n": 1999,
+   "missed": 0
+  },
+  {
+   "family": "Spyware-CWS",
+   "n": 1999,
+   "missed": 0
+  },
+  {
+   "family": "Spyware-Gator",
+   "n": 1990,
+   "missed": 0
+  },
+  {
+   "family": "Spyware-TIBS",
+   "n": 1406,
+   "missed": 0
+  },
+  {
+   "family": "Spyware-Transponder",
+   "n": 2403,
+   "missed": 60
+  },
+  {
+   "family": "Trojan-Emotet",
+   "n": 1967,
+   "missed": 0
+  },
+  {
+   "family": "Trojan-Reconyc",
+   "n": 1568,
+   "missed": 9
+  },
+  {
+   "family": "Trojan-Refroso",
+   "n": 1996,
+   "missed": 0
+  },
+  {
+   "family": "Trojan-Scar",
+   "n": 1999,
+   "missed": 0
+  },
+  {
+   "family": "Trojan-Zeus",
+   "n": 1946,
+   "missed": 0
+  }
+ ],
+ "shap": [
+  [
+   "svcscan.nservices",
+   8.981
+  ],
+  [
+   "svcscan.process_services",
+   2.418
+  ],
+  [
+   "handles.avg_handles_per_proc",
+   2.0
+  ],
+  [
+   "svcscan.shared_process_services",
+   1.232
+  ],
+  [
+   "handles.nevent",
+   0.968
+  ],
+  [
+   "pslist.avg_threads",
+   0.543
+  ],
+  [
+   "handles.nthread",
+   0.444
+  ],
+  [
+   "callbacks.ncallbacks",
+   0.418
+  ],
+  [
+   "pslist.avg_handlers",
+   0.323
+  ],
+  [
+   "svcscan.kernel_drivers",
+   0.229
+  ],
+  [
+   "ldrmodules.not_in_load",
+   0.143
+  ],
+  [
+   "dlllist.avg_dlls_per_proc",
+   0.14
+  ],
+  [
+   "malfind.commitCharge",
+   0.131
+  ],
+  [
+   "handles.nsemaphore",
+   0.13
+  ],
+  [
+   "malfind.uniqueInjections",
+   0.106
+  ]
+ ]
+}
