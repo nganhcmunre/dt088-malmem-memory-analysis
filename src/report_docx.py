@@ -204,10 +204,7 @@ class Report:
         if old is not None:
             sec._sectPr.remove(old)
         if kind == "front":
-            self._sect_xml(sec, "pgNumType", {"fmt": "lowerRoman", "start": "1"})
-            fp = sec.footer.paragraphs[0]
-            fp.alignment = CENTER
-            self.field(fp, "PAGE", "i", size=12)
+            pass  # no page numbers before chapter 1, as in the sample report (Google Docs has no roman numerals)
         else:
             self._sect_xml(sec, "pgNumType", {"fmt": "decimal", "start": "1"})
             hp = sec.header.paragraphs[0]

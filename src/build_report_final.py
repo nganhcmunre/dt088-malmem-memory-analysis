@@ -180,16 +180,15 @@ def build():
 
     # ============================================================ PHẦN ĐẦU BÁO CÁO
     R.new_section("front")
-    R.H1("LỜI CAM ĐOAN", page_break=False)
-    body("Em là Đinh Ngọc Kim Ngân, MSSV 1150080067, lớp 11_ĐH_THMT. Em xin cam đoan báo cáo này là bài làm cá nhân, "
-         "không phải bài làm theo nhóm. Các số liệu, bảng và hình trong báo cáo được lấy từ kết quả chạy mã nguồn nộp "
-         "kèm, không chỉnh sửa và không chọn riêng lần chạy cho kết quả đẹp nhất. Những nội dung tham khảo từ công trình "
+    R.H1("LỜI CAM ĐOAN", toc=False, page_break=False)
+    body("Em là Đinh Ngọc Kim Ngân, MSSV 1150080067, lớp 11_ĐH_THMT. Em xin cam đoan các số liệu, bảng và hình "
+         "trong báo cáo được lấy từ kết quả chạy mã nguồn nộp kèm, không chỉnh sửa và không chọn riêng lần chạy cho kết quả đẹp nhất. Những nội dung tham khảo từ công trình "
          "khác đều được ghi nguồn ở phần Tài liệu tham khảo. Em chịu trách nhiệm về nội dung của báo cáo này.")
     P("TP. Hồ Chí Minh, tháng 12 năm 2026", RIGHT, before=24, after=2, indent=0, italic=True)
     P("Sinh viên thực hiện", RIGHT, after=60, indent=0, bold=True)
     P("Đinh Ngọc Kim Ngân", RIGHT, indent=0, bold=True)
 
-    R.H1("LỜI MỞ ĐẦU")
+    R.H1("LỜI MỞ ĐẦU", toc=False)
     body("Phần mềm diệt virus dựa trên chữ ký dễ bỏ sót malware mới hoặc đã bị làm rối mã, còn sandbox có thể bị đánh lừa "
          "khi malware nhận ra nó đang chạy trong máy ảo. Phân tích bộ nhớ là một hướng bổ sung: dù giấu mình trên đĩa thế nào, "
          "khi đang chạy malware vẫn để lại dấu vết trong RAM. Từ hướng tiếp cận này, em thực hiện đề tài “Phân tích bộ nhớ "
@@ -211,11 +210,11 @@ def build():
 
     R.H1("MỤC LỤC", toc=False)
     R.slot("toc")
-    R.H1("DANH MỤC SƠ ĐỒ, HÌNH")
+    R.H1("DANH MỤC SƠ ĐỒ, HÌNH", toc=False)
     R.slot("Hinh")
-    R.H1("DANH MỤC BẢNG")
+    R.H1("DANH MỤC BẢNG", toc=False)
     R.slot("Bang")
-    R.H1("DANH MỤC TỪ VIẾT TẮT", page_break=False).paragraph_format.space_before = Pt(24)
+    R.H1("DANH MỤC TỪ VIẾT TẮT", toc=False, page_break=False).paragraph_format.space_before = Pt(24)
     R.table(None, None, ["Từ viết tắt", "Tiếng Anh", "Ý nghĩa"], [
         ["API", "Application Programming Interface", "Giao diện lập trình ứng dụng"],
         ["AUROC", "Area Under the ROC Curve", "Diện tích dưới đường cong ROC"],
