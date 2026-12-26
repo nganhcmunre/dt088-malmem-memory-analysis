@@ -188,7 +188,34 @@ def build():
     P("Sinh viên thực hiện", RIGHT, after=60, indent=0, bold=True)
     P("Đinh Ngọc Kim Ngân", RIGHT, indent=0, bold=True)
 
-    R.new_section("main")  # page 1 = Lời mở đầu, numbered continuously to the end
+    R.H1("MỤC LỤC", toc=False)
+    R.slot("toc")
+    R.H1("DANH MỤC SƠ ĐỒ, HÌNH", toc=False)
+    R.slot("Hinh")
+    R.H1("DANH MỤC BẢNG", toc=False)
+    R.slot("Bang")
+    R.H1("DANH MỤC TỪ VIẾT TẮT", toc=False)
+    R.table(None, None, ["Từ viết tắt", "Tiếng Anh", "Ý nghĩa"], [
+        ["API", "Application Programming Interface", "Giao diện lập trình ứng dụng"],
+        ["AUROC", "Area Under the ROC Curve", "Diện tích dưới đường cong ROC"],
+        ["CV", "Cross-validation", "Kiểm định chéo"],
+        ["DLL", "Dynamic-Link Library", "Thư viện liên kết động"],
+        ["FN, FP", "False Negative, False Positive", "Âm tính giả, dương tính giả"],
+        ["FPR", "False Positive Rate", "Tỉ lệ benign bị báo nhầm là malware"],
+        ["GBDT", "Gradient Boosting Decision Tree", "Cây quyết định tăng cường theo gradient"],
+        ["KTC", "", "Khoảng tin cậy"],
+        ["LOFO", "Leave-One-Family-Out", "Loại hẳn một họ malware khỏi tập huấn luyện"],
+        ["PE", "Portable Executable", "Định dạng tệp thực thi của Windows"],
+        ["RAM", "Random Access Memory", "Bộ nhớ truy cập ngẫu nhiên"],
+        ["SHAP", "SHapley Additive exPlanations", "Phương pháp giải thích mô hình dựa trên giá trị Shapley"],
+        ["SMOTE", "Synthetic Minority Over-sampling Technique", "Sinh thêm mẫu bằng nội suy giữa các mẫu gần nhau"],
+        ["TN, TP", "True Negative, True Positive", "Âm tính thật, dương tính thật"],
+        ["VM", "Virtual Machine", "Máy ảo"],
+    ], [2.6, 6.4, 7.0], left_cols=(0, 1, 2), size=10)
+    gap = R.doc.paragraphs[-1]._p  # nothing may spill onto a page of its own before the section break
+    gap.getparent().remove(gap)
+
+    R.new_section("main")  # page 1 = Lời mở đầu, after the lists, as in the sample report
     R.H1("LỜI MỞ ĐẦU", page_break=False)
     body("Phần mềm diệt virus dựa trên chữ ký dễ bỏ sót malware mới hoặc đã bị làm rối mã, còn sandbox có thể bị đánh lừa "
          "khi malware nhận ra nó đang chạy trong máy ảo. Phân tích bộ nhớ là một hướng bổ sung: dù giấu mình trên đĩa thế nào, "
@@ -208,31 +235,6 @@ def build():
             "Chương 5: Thảo luận, hạn chế và kết luận.")
     body("Em xin cảm ơn thầy Phạm Trọng Huynh đã hướng dẫn em trong suốt môn học. Do kiến thức và thời gian còn hạn chế, "
          "báo cáo khó tránh khỏi thiếu sót, em rất mong nhận được góp ý của thầy.")
-
-    R.H1("MỤC LỤC", toc=False)
-    R.slot("toc")
-    R.H1("DANH MỤC SƠ ĐỒ, HÌNH")
-    R.slot("Hinh")
-    R.H1("DANH MỤC BẢNG")
-    R.slot("Bang")
-    R.H1("DANH MỤC TỪ VIẾT TẮT", page_break=False).paragraph_format.space_before = Pt(24)
-    R.table(None, None, ["Từ viết tắt", "Tiếng Anh", "Ý nghĩa"], [
-        ["API", "Application Programming Interface", "Giao diện lập trình ứng dụng"],
-        ["AUROC", "Area Under the ROC Curve", "Diện tích dưới đường cong ROC"],
-        ["CV", "Cross-validation", "Kiểm định chéo"],
-        ["DLL", "Dynamic-Link Library", "Thư viện liên kết động"],
-        ["FN, FP", "False Negative, False Positive", "Âm tính giả, dương tính giả"],
-        ["FPR", "False Positive Rate", "Tỉ lệ benign bị báo nhầm là malware"],
-        ["GBDT", "Gradient Boosting Decision Tree", "Cây quyết định tăng cường theo gradient"],
-        ["KTC", "", "Khoảng tin cậy"],
-        ["LOFO", "Leave-One-Family-Out", "Loại hẳn một họ malware khỏi tập huấn luyện"],
-        ["PE", "Portable Executable", "Định dạng tệp thực thi của Windows"],
-        ["RAM", "Random Access Memory", "Bộ nhớ truy cập ngẫu nhiên"],
-        ["SHAP", "SHapley Additive exPlanations", "Phương pháp giải thích mô hình dựa trên giá trị Shapley"],
-        ["SMOTE", "Synthetic Minority Over-sampling Technique", "Sinh thêm mẫu bằng nội suy giữa các mẫu gần nhau"],
-        ["TN, TP", "True Negative, True Positive", "Âm tính thật, dương tính thật"],
-        ["VM", "Virtual Machine", "Máy ảo"],
-    ], [2.6, 6.4, 7.0], left_cols=(0, 1, 2), size=10)
 
     # ================================================================== CHƯƠNG 1
     R.H1("CHƯƠNG 1: TỔNG QUAN VÀ PHÂN TÍCH BÀI TOÁN", "1")
@@ -517,7 +519,7 @@ def chapter2(R):
     R.H3("2.5.3. Phát hiện các dấu hiệu bất thường")
     pg = EXTRA["per_group"]
     body("Đề tài tính AUROC khi dùng riêng từng đặc trưng để phân biệt hai lớp (0,5 là không phân biệt, càng gần 0 hoặc 1 càng "
-         "tách rõ), kết quả ở Hình {F:auroc}; giá trị từng đặc trưng lưu trong results/report_extra.json. Có tới "
+         "tách rõ), kết quả ở Hình {F:auroc}; danh sách đầy đủ ở Phụ lục B. Có tới "
          f"{EXTRA['n_features_separation_ge_0.9']} trên 52 đặc trưng, nếu dùng riêng, đạt AUROC ≥ 0,9 hoặc ≤ 0,1, trong đó "
          f"{EXTRA['n_features_separation_ge_0.99']} vượt mức 0,99. Các đặc trưng này tập trung ở handles "
          f"({pg['handles']['n_sep_0.9']}/{pg['handles']['n']}), ldrmodules ({pg['ldrmodules']['n_sep_0.9']}/{pg['ldrmodules']['n']}), "
@@ -535,9 +537,11 @@ def chapter2(R):
          f"mỗi fold gần bằng tỉ lệ chung, và mọi dòng cùng nhóm luôn nằm trọn ở một phía. Có {num(DATA['n_groups_final'])} nhóm, gồm "
          f"{num(SB['n_family_hash_groups'])} nhóm malware và {num(bf['Benign'])} nhóm benign (mỗi dòng benign là một nhóm vì không có "
          f"mã mẫu). Mỗi lượt có khoảng {num(lo_tr)} dòng huấn luyện và {num(lo_te)} dòng kiểm tra.",
-         "Lý do chia theo nhóm: nếu chia theo dòng, vài bản chụp của mẫu A ở tập kiểm tra có bản chụp gần "
+         "Hình {F:split} minh hoạ lý do chia theo nhóm: nếu chia theo dòng, vài bản chụp của mẫu A ở tập kiểm tra có bản chụp gần "
          "giống hệt ở tập huấn luyện, mô hình chỉ cần nhớ mẫu là đoán đúng. Các cột Class, Category, Filename và mã nhóm không đưa "
          "vào mô hình, và cả ba mô hình dùng chung 10 fold để phép so sánh theo cặp ở mục 4.8 hợp lệ.")
+
+    fig("split", "split_scheme", "Chia theo dòng và chia theo nhóm (hình minh hoạ, số ô không phải số liệu thật)", 11.5)
 
     R.H2("2.7. Các vấn đề về chất lượng dữ liệu")
     body("Bảng {T:quality} tổng hợp các vấn đề phát hiện được và cách xử lý. Vấn đề thứ tư quan trọng nhất về diễn giải: nếu máy "
@@ -800,7 +804,8 @@ def chapter4(R):
               pm(CV[m]["predict_seconds"]["mean"], CV[m]["predict_seconds"]["std"], 3),
               num(round(EXTRA["n_test_per_fold"][0] / tp[m], -3))] for m, n in MODELS],
             [4.4, 3.8, 3.8, 4.0], size=11, source="results/cv_summary.json.")
-    body(f"Logistic Regression huấn luyện nhanh nhất ({vn(tf['logreg'], 2)} giây mỗi fold). LightGBM mất {vn(tf['lightgbm'], 2)} giây "
+    fig("fittime", "fit_time", "Thời gian huấn luyện mỗi fold của ba mô hình", 10.5)
+    body(f"Logistic Regression huấn luyện nhanh nhất ({vn(tf['logreg'], 2)} giây mỗi fold, Hình {{F:fittime}}). LightGBM mất {vn(tf['lightgbm'], 2)} giây "
          f"dù có 400 cây, nhanh hơn Random Forest ({vn(tf['random_forest'], 2)} giây) nhờ histogram và cây nông. Cả ba dự đoán hơn "
          "5.800 dòng trong chưa tới một giây, nên tốc độ không phải yếu tố quyết định.")
 
@@ -816,9 +821,10 @@ def chapter4(R):
     R.H3("4.3.2. Độ ổn định và ý nghĩa thực tế")
     body(f"Độ lệch chuẩn macro-F1 giữa các fold là {vn(CV['logreg']['macro_f1']['std'])}, {vn(CV['random_forest']['macro_f1']['std'])} "
          f"và {vn(CV['lightgbm']['macro_f1']['std'])}, lớn hơn chênh lệch giữa hai mô hình cây, nên không thể phân định hai mô hình "
-         "này bằng trung bình (mục 4.8 kiểm định bằng so sánh theo cặp). Điểm số cũng không có nghĩa là phát hiện được 99,98% "
+         "này bằng trung bình: khoảng tin cậy của chúng chồng lên nhau (Hình {F:ci}; mục 4.8 kiểm định bằng so sánh theo cặp). Điểm số cũng không có nghĩa là phát hiện được 99,98% "
          "malware ngoài thực tế: mọi con số đều đo trên một bộ dữ liệu có hai lớp tạo theo hai quy trình khác nhau, và chính một mô "
          "hình tuyến tính không tinh chỉnh đã đạt 0,9988.")
+    fig("ci", "results", "Macro-F1 và FPR của ba mô hình với khoảng tin cậy 95% bootstrap", 13.0, folder="final")
     R.H3("4.3.3. Đối chiếu với các kết quả đã công bố")
     body("Nhóm tác giả bộ dữ liệu đạt accuracy 99,00% và F1 99,02% bằng mô hình xếp chồng {C:carrier}; Nassar đạt 99,98% với XGBoost "
          "cho bài toán hai lớp nhưng chỉ 87,54% khi phân loại chi tiết {C:nassar}. Điểm gần tuyệt đối ở bài toán hai lớp vì vậy là "
@@ -834,6 +840,13 @@ def chapter4(R):
          "bình mỗi tiến trình, số event, số luồng. ldrmodules và malfind chỉ có ba đặc trưng lọt vào, đều ở cuối bảng.")
     fig("shapbar", "shap", "15 đặc trưng có trung bình |SHAP| cao nhất của LightGBM (xanh: số đếm mức toàn máy; đỏ: malfind, "
                            "ldrmodules)", 10.0, folder="final")
+    body("Bảng {T:shaptop} cho thấy mức quan trọng của từng đặc trưng thay đổi ít giữa 5 lần chia; svcscan.nservices luôn lớn hơn "
+         "hẳn các đặc trưng còn lại.")
+    R.table("shaptop", "Trung bình |SHAP| của 10 đặc trưng đứng đầu qua 5 lần chia",
+            ["Hạng", "Đặc trưng", "Trung bình", "Nhỏ nhất", "Lớn nhất"],
+            [[str(i + 1), row[""], vn(float(row["mean"]), 3), vn(min(float(row[f"split_{k}"]) for k in range(5)), 3),
+              vn(max(float(row[f"split_{k}"]) for k in range(5)), 3)] for i, row in enumerate(SHAP_SPLIT[:10])],
+            [1.6, 6.6, 2.6, 2.6, 2.6], left_cols=(1,), size=11, source="results/shap_importance_per_split.csv.")
     R.H3("4.4.2. Chiều tác động và lý do dự đoán")
     body("Biểu đồ beeswarm (Hình {F:bees}) cho thấy chiều tác động: mỗi chấm là một dòng của tập kiểm tra lần chia đầu tiên, vị trí "
          "ngang là giá trị SHAP, màu là giá trị đặc trưng. Với svcscan.nservices, các chấm xanh (389 dịch vụ) nằm hẳn bên phải với "
@@ -1182,7 +1195,7 @@ def back_matter(R):
              [vn(float(ONE_ROWS[f]["family_recall"]))] for f in fams],
             [4.4, 1.9, 2.1, 2.9, 2.5, 2.2], size=10, source="results/lofo_per_family.csv, results/sensitivity_lofo.csv.")
 
-    R.H1("PHỤ LỤC B: KẾT QUẢ THỰC NGHIỆM BỔ SUNG", "B", page_break=False).paragraph_format.space_before = Pt(24)
+    R.H1("PHỤ LỤC B: KẾT QUẢ THỰC NGHIỆM BỔ SUNG", "B")
     body("Bảng {T:perfold} là kết quả của từng fold trong kiểm định chéo 10 fold, dùng để vẽ Hình {F:folds} và tính khoảng tin cậy "
          "bootstrap.")
     pf = {(r["model"], int(r["fold"])): r for r in PER_FOLD}
@@ -1191,7 +1204,15 @@ def back_matter(R):
             [[str(k + 1)] + [vn(float(pf[m, k]["macro_f1"])) for m, _ in MODELS] +
              [vn(float(pf[m, k]["fpr"]) * 100, 3) for m, _ in MODELS] for k in range(10)],
             [1.3, 2.5, 2.3, 2.6, 2.4, 2.2, 2.7], size=10.5, source="results/cv_per_fold.csv.")
-    R.H1("PHỤ LỤC C: MÃ NGUỒN VÀ HƯỚNG DẪN CHẠY LẠI", "C", page_break=False).paragraph_format.space_before = Pt(24)
+    body("Bảng {T:auroc} là AUROC khi dùng riêng từng đặc trưng trong 52 đặc trưng, sắp theo mức độ tách hai lớp (|AUROC − 0,5| "
+         "giảm dần). Giá trị gần 0 nghĩa là đặc trưng càng cao thì càng nghiêng về Benign.")
+    feats = sorted(AU, key=lambda f: -abs(AU[f] - 0.5))
+    half = (len(feats) + 1) // 2
+    R.table("auroc", "AUROC của 52 đặc trưng khi dùng riêng", ["Đặc trưng", "AUROC", "Đặc trưng", "AUROC"],
+            [[feats[i], vn(AU[feats[i]], 3)] + ([feats[i + half], vn(AU[feats[i + half]], 3)] if i + half < len(feats) else ["", ""])
+             for i in range(half)], [5.9, 2.1, 5.9, 2.1], left_cols=(0, 2), size=10, source="results/report_extra.json.")
+
+    R.H1("PHỤ LỤC C: MÃ NGUỒN VÀ HƯỚNG DẪN CHẠY LẠI", "C")
     body("Mã nguồn nằm trong thư mục src, dữ liệu gốc trong data, kết quả trong results. Cài thư viện bằng "
          "pip install -r requirements.txt rồi chạy lần lượt từ thư mục gốc của đồ án:")
     R.code([

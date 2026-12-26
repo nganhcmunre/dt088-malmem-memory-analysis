@@ -210,7 +210,7 @@ class Report:
             hp = sec.header.paragraphs[0]
             hp.paragraph_format.first_line_indent = Cm(0)
             r = hp.add_run(self.header_text)
-            r.font.size, r.italic = Pt(11), True
+            r.font.size = Pt(11)
             self._border(hp, "bottom")
             fp = sec.footer.paragraphs[0]
             fp.paragraph_format.first_line_indent = Cm(0)
